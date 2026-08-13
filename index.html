@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clock</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="app__title">Clock</h1>
+
+    <canvas id="analogClock" class="clock-face" width="300" height="300" aria-label="Analog clock"></canvas>
+
+    <div id="digitalClock" class="digital-clock" aria-live="polite">--:--:--</div>
+    <div id="dateDisplay" class="date-display">Loading date…</div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label class="switch">
+          <input type="checkbox" id="formatToggle" />
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+        </label>
+        <span id="formatLabel" class="control-label">24-hour</span>
+      </div>
+
+      <div class="control-group">
+        <label for="timezoneSelect" class="control-label">Timezone</label>
+        <select id="timezoneSelect"></select>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
