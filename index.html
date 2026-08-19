@@ -3,32 +3,46 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Clock</title>
+<title>Golf Course Weather</title>
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="app">
-    <h1 class="app__title">Clock</h1>
+    <header class="app__header">
+      <h1 class="app__title">⛳ Golf Course Weather</h1>
+      <p class="app__subtitle">Singapore &amp; Johor Bahru · live readings from Singapore's National Environment Agency (NEA)</p>
+    </header>
 
-    <canvas id="analogClock" class="clock-face" width="300" height="300" aria-label="Analog clock"></canvas>
-
-    <div id="digitalClock" class="digital-clock" aria-live="polite">--:--:--</div>
-    <div id="dateDisplay" class="date-display">Loading date…</div>
-
-    <div class="controls">
-      <div class="control-group">
-        <label class="switch">
-          <input type="checkbox" id="formatToggle" />
-          <span class="switch__track"><span class="switch__thumb"></span></span>
-        </label>
-        <span id="formatLabel" class="control-label">24-hour</span>
+    <section class="national-bar" aria-label="National conditions">
+      <div class="national-stat">
+        <span class="national-stat__label">UV Index</span>
+        <span class="national-stat__value" id="uvValue">--</span>
       </div>
-
-      <div class="control-group">
-        <label for="timezoneSelect" class="control-label">Timezone</label>
-        <select id="timezoneSelect"></select>
+      <div class="national-stat">
+        <span class="national-stat__label">PSI (24hr avg)</span>
+        <span class="national-stat__value" id="psiValue">--</span>
       </div>
-    </div>
+      <div class="national-stat">
+        <span class="national-stat__label">Last refreshed</span>
+        <span class="national-stat__value" id="lastRefreshed">--</span>
+      </div>
+      <button id="refreshBtn" class="refresh-btn" type="button">Refresh</button>
+    </section>
+
+    <section class="course-grid" id="courseGrid" aria-live="polite">
+      <p class="course-grid__loading">Loading course weather…</p>
+    </section>
+
+    <footer class="app__footer">
+      <p>
+        Data source: <a href="https://www.nea.gov.sg" target="_blank" rel="noopener">National Environment Agency (NEA), Singapore</a>,
+        via the <a href="https://data.gov.sg" target="_blank" rel="noopener">data.gov.sg</a> real-time API.
+        Each course shows the reading from its nearest NEA forecast area / weather station.
+      </p>
+      <p class="app__footer-note">
+        NEA does not operate weather stations in Malaysia. For Horizon Hills and Forest City (both in Johor Bahru), figures shown are the nearest Singapore reading across the border and should be treated as an approximation only.
+      </p>
+    </footer>
   </main>
 
   <script src="script.js"></script>
